@@ -37,6 +37,7 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 - [x] Fixed-tick loop with render interpolation
 - [x] Tests: pathfinding, and determinism (same commands → same `hashState`)
 - [ ] Visitor analytics with GoatCounter (no cookies), preferably self-hosted on the VPS; mention it in the README
+  - The build supports it. Left to do: run GoatCounter on the VPS, and set `GOATCOUNTER_URL` for the build in Coolify
 
 ### Economy
 - [ ] Town hall and worker units

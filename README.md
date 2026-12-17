@@ -39,6 +39,10 @@ pnpm build      # build everything into dist/
 
 `pnpm build` produces a static site in `dist/`. It is served by Nginx on a self-hosted VPS and deployed through Coolify.
 
+## Analytics
+
+Visits can be counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies and stores no IP addresses. Set `GOATCOUNTER_URL` to the address of a GoatCounter server, such as `https://stats.example.com`, when running `pnpm build`. Without it, the pages contain no analytics at all, and `pnpm dev` never includes it.
+
 ## License
 
 Code is MIT-licensed. Art, audio and other game content are covered separately; see `CREDITS.md` for each asset's license.
