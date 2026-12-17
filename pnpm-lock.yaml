@@ -187,7 +187,13 @@ importers:
 
   apps/portal: {}
 
-  games/ironhold: {}
+  games/ironhold:
+    dependencies:
+      '@bt-games/rts-sim':
+        specifier: workspace:*
+        version: link:../../packages/rts-sim
+
+  packages/rts-sim: {}
 
 packages:
 

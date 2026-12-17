@@ -4,4 +4,4 @@ Every asset in this repository (art, audio, fonts, maps) is listed here with its
 
 | Asset | Path | Author | Source | License |
 | ----- | ---- | ------ | ------ | ------- |
-| (none yet) | | | | |
+| Three Lakes (map) | `games/ironhold/content/maps/three-lakes.json` | bt-games | Original, made for this project | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

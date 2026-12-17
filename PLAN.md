@@ -30,13 +30,13 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 - [x] Deploy to games.bjorntirsen.se through Coolify, with HTTPS
 
 ### A unit that moves
-- [ ] Tile map loaded from JSON (grass, water, trees, gold mine)
-- [ ] Camera: edge-scroll and arrow keys; clamp to map bounds
-- [ ] Click and box selection
-- [ ] Right-click to move, using A* on the tile grid in `rts-sim`
-- [ ] Fixed-tick loop with render interpolation
-- [ ] Tests: pathfinding, and determinism (same commands → same `hashState`)
-- [ ] Visitor analytics with GoatCounter (no cookies), preferably self-hosted on the VPS; mention it in the README
+- [x] Tile map loaded from JSON (grass, water, trees, gold mine)
+- [x] Camera: edge-scroll and arrow keys; clamp to map bounds
+- [x] Click and box selection
+- [x] Right-click to move, using A* on the tile grid in `rts-sim`
+- [x] Fixed-tick loop with render interpolation
+- [x] Tests: pathfinding, and determinism (same commands → same `hashState`)
+- [x] Visitor analytics with GoatCounter (no cookies), hosted at bt-games.goatcounter.com; mention it in the README
 
 ### Economy
 - [ ] Town hall and worker units

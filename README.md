@@ -39,6 +39,10 @@ pnpm build      # build everything into dist/
 
 `pnpm build` produces a static site in `dist/`. It is served by Nginx on a self-hosted VPS and deployed through Coolify.
 
+## Analytics
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies and stores no IP addresses. `pnpm build` adds its script to every page, and `pnpm dev` leaves it out. If you host your own copy, change or remove the address in `scripts/assemble-site.mjs`.
+
 ## License
 
 Code is MIT-licensed. Art, audio and other game content are covered separately; see `CREDITS.md` for each asset's license.

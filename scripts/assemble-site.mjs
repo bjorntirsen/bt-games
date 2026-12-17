@@ -7,10 +7,29 @@ import { build } from 'vite';
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const distDir = join(repoRoot, 'dist');
 
+// Adds the GoatCounter script to every page. The script itself skips visits on localhost.
+const analytics = {
+  name: 'analytics',
+  transformIndexHtml() {
+    return [
+      {
+        tag: 'script',
+        attrs: {
+          'data-goatcounter': 'https://bt-games.goatcounter.com/count',
+          async: true,
+          src: 'https://gc.zgo.at/count.js',
+        },
+        injectTo: 'body',
+      },
+    ];
+  },
+};
+
 await rm(distDir, { recursive: true, force: true });
 
 await build({
   root: join(repoRoot, 'apps/portal'),
+  plugins: [analytics],
   build: { outDir: distDir, emptyOutDir: false },
 });
 
@@ -21,6 +40,7 @@ for (const game of games.sort()) {
   await build({
     root: join(repoRoot, 'games', game),
     base: `/${game}/`,
+    plugins: [analytics],
     build: { outDir: join(distDir, game), emptyOutDir: false },
   });
 }
