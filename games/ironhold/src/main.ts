@@ -1,15 +1,16 @@
-import { createState, TILE_UNITS } from '@bt-games/rts-sim';
+import { createState, step } from '@bt-games/rts-sim';
 import { clampCamera, type Point } from './camera';
 import { drawMap } from './draw-map';
 import { drawSelectionBox, drawUnits } from './draw-units';
 import { threeLakes } from './maps';
 import { trackPointerInput } from './pointer-input';
 import { trackScrollInput } from './scroll-input';
-import { isClick, selectUnits, type UnitView } from './selection';
+import { isClick, selectUnits } from './selection';
+import { advanceLoop, startLoop, unitViews } from './tick-loop';
 
 const TILE_SIZE_CSS_PX = 32;
 const SCROLL_TILES_PER_SECOND = 25;
-/** Longest step to scroll in one frame, so the view does not jump after a pause. */
+/** Most time to catch up on in one frame, so the game pauses while its tab is hidden. */
 const MAX_FRAME_SECONDS = 0.1;
 
 function getCanvas(): HTMLCanvasElement {
@@ -31,15 +32,15 @@ function getContext(target: HTMLCanvasElement): CanvasRenderingContext2D {
 const canvas = getCanvas();
 const ctx = getContext(canvas);
 const map = threeLakes.tiles;
-const state = createState(map, threeLakes.units);
 const readScrollDirection = trackScrollInput();
 const readSelectionBox = trackPointerInput(canvas, {
   toMap,
   onSelect: (box) => {
-    selected = selectUnits(unitViews(), box);
+    selected = selectUnits(unitViews(loop), box);
   },
 });
 
+let loop = startLoop(createState(map, threeLakes.units));
 let camera: Point = { x: 0, y: 0 };
 let selected: ReadonlySet<number> = new Set();
 let tileSize = TILE_SIZE_CSS_PX;
@@ -48,10 +49,6 @@ let lastFrameTime = performance.now();
 function toMap(point: Point): Point {
   const scale = window.devicePixelRatio / tileSize;
   return { x: camera.x + point.x * scale, y: camera.y + point.y * scale };
-}
-
-function unitViews(): UnitView[] {
-  return state.units.map(({ id, x, y }) => ({ id, x: x / TILE_UNITS, y: y / TILE_UNITS }));
 }
 
 function resize(): void {
@@ -67,6 +64,8 @@ function frame(time: number): void {
   const seconds = Math.min(Math.max(0, time - lastFrameTime) / 1000, MAX_FRAME_SECONDS);
   lastFrameTime = time;
 
+  loop = advanceLoop(loop, seconds, step);
+
   const direction = readScrollDirection();
   const distance = SCROLL_TILES_PER_SECOND * seconds;
   camera = clampCamera(
@@ -76,7 +75,7 @@ function frame(time: number): void {
   );
 
   drawMap(ctx, map, camera, tileSize);
-  drawUnits(ctx, unitViews(), selected, camera, tileSize);
+  drawUnits(ctx, unitViews(loop), selected, camera, tileSize);
   const box = readSelectionBox();
   if (box && !isClick(box)) {
     drawSelectionBox(ctx, box, camera, tileSize);

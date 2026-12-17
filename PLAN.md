@@ -34,7 +34,7 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 - [x] Camera: edge-scroll and arrow keys; clamp to map bounds
 - [x] Click and box selection
 - [ ] Right-click to move, using A* on the tile grid in `rts-sim`
-- [ ] Fixed-tick loop with render interpolation
+- [x] Fixed-tick loop with render interpolation
 - [ ] Tests: pathfinding, and determinism (same commands → same `hashState`)
 - [ ] Visitor analytics with GoatCounter (no cookies), preferably self-hosted on the VPS; mention it in the README
 
