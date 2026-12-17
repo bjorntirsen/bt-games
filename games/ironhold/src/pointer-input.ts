@@ -5,15 +5,16 @@ interface PointerActions {
   /** Converts a position in the window, in CSS pixels, to a position on the map, in tiles. */
   toMap(point: Point): Point;
   onSelect(box: Box): void;
+  onOrder(target: Point): void;
 }
 
 /**
- * Listens for clicks and drags with the main button. Returns a function that reads the box being
- * dragged, or null when there is none.
+ * Listens for clicks and drags with the main button, and for right-clicks. Returns a function that
+ * reads the box being dragged, or null when there is none.
  */
 export function trackPointerInput(
   canvas: HTMLCanvasElement,
-  { toMap, onSelect }: PointerActions,
+  { toMap, onSelect, onOrder }: PointerActions,
 ): () => Box | null {
   // The start is a place on the map, so it stays put when the view scrolls during a drag. The
   // pointer is a place in the window, so the box grows when the view scrolls under it.
@@ -45,6 +46,12 @@ export function trackPointerInput(
     if (drag?.pointerId === event.pointerId) {
       drag = null;
     }
+  });
+
+  // Covers Control-click on macOS as well as the right button.
+  canvas.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+    onOrder(toMap({ x: event.clientX, y: event.clientY }));
   });
 
   return () => drag && { from: drag.from, to: toMap(drag.pointer) };

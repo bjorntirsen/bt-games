@@ -14,8 +14,8 @@ describe('createState', () => {
     expect(createState(map, placements)).toEqual({
       tick: 0,
       units: [
-        { id: 1, type: 'worker', x: 128, y: 128 },
-        { id: 2, type: 'worker', x: 640, y: 384 },
+        { id: 1, type: 'worker', x: 128, y: 128, path: [] },
+        { id: 2, type: 'worker', x: 640, y: 384, path: [] },
       ],
     });
   });
@@ -50,6 +50,7 @@ describe('hashState', () => {
     ['a unit type', withFirstUnit({ type: 'walker' })],
     ['a unit x position', withFirstUnit({ x: 129 })],
     ['a unit y position', withFirstUnit({ y: 129 })],
+    ['a unit path', withFirstUnit({ path: [1] })],
   ])('changes with %s', (_name, changed) => {
     expect(hashState(changed)).not.toBe(hashState(state));
   });

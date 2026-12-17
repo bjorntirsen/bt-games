@@ -2,7 +2,10 @@ import type { GameState } from '@bt-games/rts-sim';
 import { describe, expect, it } from 'vitest';
 import { advanceLoop, startLoop, unitViews } from './tick-loop';
 
-const start: GameState = { tick: 0, units: [{ id: 1, type: 'worker', x: 256, y: 512 }] };
+const start: GameState = {
+  tick: 0,
+  units: [{ id: 1, type: 'worker', x: 256, y: 512, path: [] }],
+};
 
 /** Moves every unit one tile to the right per tick. */
 function moveRight(state: GameState): GameState {

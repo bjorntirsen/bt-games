@@ -12,6 +12,10 @@ export function hashState(state: GameState): number {
     hash = mixString(hash, unit.type);
     hash = mix(hash, unit.x);
     hash = mix(hash, unit.y);
+    hash = mix(hash, unit.path.length);
+    for (const tile of unit.path) {
+      hash = mix(hash, tile);
+    }
   }
   return hash >>> 0;
 }

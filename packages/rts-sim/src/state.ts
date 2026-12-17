@@ -9,6 +9,8 @@ export interface Unit {
   /** Center of the unit, in sub-units. */
   readonly x: number;
   readonly y: number;
+  /** Tiles left to walk to, as indexes into the map's tiles. Empty when standing still. */
+  readonly path: readonly number[];
 }
 
 export interface GameState {
@@ -30,7 +32,7 @@ export function createState(map: TileMap, placements: readonly UnitPlacement[]):
     if (!isWalkable(map, x, y)) {
       throw new Error(`Cannot place a ${type} on tile (${x}, ${y})`);
     }
-    return { id: index + 1, type, x: tileCenter(x), y: tileCenter(y) };
+    return { id: index + 1, type, x: tileCenter(x), y: tileCenter(y), path: [] };
   });
   return { tick: 0, units };
 }
