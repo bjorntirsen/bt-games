@@ -1,0 +1,111 @@
+:root {
+  --bg: #15191a;
+  --surface: #1f2526;
+  --border: #364041;
+  --text: #e9ece6;
+  --muted: #a5afaa;
+  --accent: #e5b454;
+  --grass: #3f5d3a;
+  --grass-line: #4d6e47;
+
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 48rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 2rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+header p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+main {
+  flex: 1;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.games {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+/* Placeholder art: a patch of grass tiles. */
+.game-art {
+  min-height: 10rem;
+  background:
+    linear-gradient(var(--grass-line) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    linear-gradient(90deg, var(--grass-line) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    var(--grass);
+}
+
+.game-info {
+  padding: 1.5rem;
+}
+
+.game-info h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.status {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 36rem) {
+  body {
+    padding-top: 2.5rem;
+  }
+
+  .game {
+    grid-template-columns: 1fr;
+  }
+
+  .game-art {
+    min-height: 8rem;
+  }
+}

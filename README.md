@@ -39,10 +39,6 @@ pnpm build      # build everything into dist/
 
 `pnpm build` produces a static site in `dist/`. It is served by Nginx on a self-hosted VPS and deployed through Coolify.
 
-## Support
-
-If you enjoy the games, you can [buy me a coffee](https://ko-fi.com/REPLACE_ME). ☕
-
 ## License
 
 Code is MIT-licensed. Art, audio and other game content are covered separately; see `CREDITS.md` for each asset's license.

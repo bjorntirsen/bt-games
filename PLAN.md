@@ -23,10 +23,10 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 ## Milestones
 
 ### Hello portal
-- [ ] Scaffold the workspace: root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, Vitest
-- [ ] `apps/portal`: a static page listing Ironhold as "coming soon", plus a support link in the footer (a plain link, no third-party widget script)
-- [ ] `games/ironhold`: a canvas that fills the window and draws a test grid
-- [ ] `scripts/assemble-site.mjs`: builds the portal into `dist/` and each game into `dist/<game>/`
+- [x] Scaffold the workspace: root `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, Vitest
+- [x] `apps/portal`: a static page listing Ironhold as "coming soon"
+- [x] `games/ironhold`: a canvas that fills the window and draws a test grid
+- [x] `scripts/assemble-site.mjs`: builds the portal into `dist/` and each game into `dist/<game>/`
 - [ ] Deploy to games.bjorntirsen.se through Coolify, with HTTPS
 
 ### A unit that moves
@@ -36,6 +36,7 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 - [ ] Right-click to move, using A* on the tile grid in `rts-sim`
 - [ ] Fixed-tick loop with render interpolation
 - [ ] Tests: pathfinding, and determinism (same commands → same `hashState`)
+- [ ] Visitor analytics with GoatCounter (no cookies), preferably self-hosted on the VPS; mention it in the README
 
 ### Economy
 - [ ] Town hall and worker units
@@ -52,6 +53,7 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 - [ ] Soldier unit; attack command; hit points; death
 - [ ] Barracks building
 - [ ] Simple local collision avoidance between units
+- [ ] Support link in the portal footer and README (a plain link or number, no third-party widget script); choose from `docs/support-options.md`
 
 ### Building and fog
 - [ ] Building placement with a footprint check; workers construct buildings
