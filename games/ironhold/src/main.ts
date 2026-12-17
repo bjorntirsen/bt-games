@@ -1,4 +1,5 @@
-import { drawGrid } from './grid';
+import { drawMap } from './draw-map';
+import { threeLakes } from './maps';
 
 const TILE_SIZE_CSS_PX = 32;
 
@@ -22,17 +23,12 @@ const canvas = getCanvas();
 const ctx = getContext(canvas);
 
 function render(): void {
-  // Draw in device pixels so the grid stays sharp on high-density screens.
+  // Draw in device pixels so the tiles stay sharp on high-density screens.
   const scale = window.devicePixelRatio;
   canvas.width = Math.round(window.innerWidth * scale);
   canvas.height = Math.round(window.innerHeight * scale);
 
-  drawGrid(ctx, canvas.width, canvas.height, {
-    tileSize: Math.max(1, Math.round(TILE_SIZE_CSS_PX * scale)),
-    lineWidth: Math.max(1, Math.round(scale)),
-    background: '#3f5d3a',
-    line: '#4d6e47',
-  });
+  drawMap(ctx, threeLakes, Math.max(1, Math.round(TILE_SIZE_CSS_PX * scale)));
 }
 
 window.addEventListener('resize', render);
