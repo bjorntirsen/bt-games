@@ -27,7 +27,7 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 - [x] `apps/portal`: a static page listing Ironhold as "coming soon"
 - [x] `games/ironhold`: a canvas that fills the window and draws a test grid
 - [x] `scripts/assemble-site.mjs`: builds the portal into `dist/` and each game into `dist/<game>/`
-- [ ] Deploy to games.bjorntirsen.se through Coolify, with HTTPS
+- [x] Deploy to games.bjorntirsen.se through Coolify, with HTTPS
 
 ### A unit that moves
 - [ ] Tile map loaded from JSON (grass, water, trees, gold mine)
