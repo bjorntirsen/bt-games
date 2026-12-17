@@ -41,7 +41,7 @@ pnpm build      # build everything into dist/
 
 ## Analytics
 
-Visits can be counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies and stores no IP addresses. Set `GOATCOUNTER_URL` to the address of a GoatCounter server, such as `https://stats.example.com`, when running `pnpm build`. Without it, the pages contain no analytics at all, and `pnpm dev` never includes it.
+Visits are counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies and stores no IP addresses. `pnpm build` adds its script to every page, and `pnpm dev` leaves it out. If you host your own copy, change or remove the address in `scripts/assemble-site.mjs`.
 
 ## License
 

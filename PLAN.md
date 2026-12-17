@@ -36,8 +36,8 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 - [x] Right-click to move, using A* on the tile grid in `rts-sim`
 - [x] Fixed-tick loop with render interpolation
 - [x] Tests: pathfinding, and determinism (same commands → same `hashState`)
-- [ ] Visitor analytics with GoatCounter (no cookies), preferably self-hosted on the VPS; mention it in the README
-  - The build supports it. Left to do: run GoatCounter on the VPS, and set `GOATCOUNTER_URL` for the build in Coolify
+- [ ] Visitor analytics with GoatCounter (no cookies), hosted at bt-games.goatcounter.com; mention it in the README
+  - The build adds the script. Left to do: create the `bt-games` site in GoatCounter
 
 ### Economy
 - [ ] Town hall and worker units

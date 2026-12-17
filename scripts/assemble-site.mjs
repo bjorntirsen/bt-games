@@ -7,21 +7,17 @@ import { build } from 'vite';
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const distDir = join(repoRoot, 'dist');
 
-// Adds the GoatCounter script to every page. Without GOATCOUNTER_URL, no visits are counted.
-const goatCounterUrl = process.env.GOATCOUNTER_URL;
+// Adds the GoatCounter script to every page. The script itself skips visits on localhost.
 const analytics = {
   name: 'analytics',
   transformIndexHtml() {
-    if (!goatCounterUrl) {
-      return [];
-    }
     return [
       {
         tag: 'script',
         attrs: {
-          'data-goatcounter': new URL('/count', goatCounterUrl).href,
+          'data-goatcounter': 'https://bt-games.goatcounter.com/count',
           async: true,
-          src: new URL('/count.js', goatCounterUrl).href,
+          src: 'https://gc.zgo.at/count.js',
         },
         injectTo: 'body',
       },
