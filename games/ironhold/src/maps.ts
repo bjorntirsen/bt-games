@@ -1,4 +1,12 @@
-import { parseTileMap } from '@bt-games/rts-sim';
+import { parseTileMap, type TileMap, type UnitPlacement } from '@bt-games/rts-sim';
 import threeLakesData from '../content/maps/three-lakes.json';
 
-export const threeLakes = parseTileMap(threeLakesData);
+export interface GameMap {
+  readonly tiles: TileMap;
+  readonly units: readonly UnitPlacement[];
+}
+
+export const threeLakes: GameMap = {
+  tiles: parseTileMap(threeLakesData),
+  units: threeLakesData.units,
+};

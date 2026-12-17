@@ -57,6 +57,11 @@ export function terrainAt(map: TileMap, x: number, y: number): Terrain {
   return terrain;
 }
 
+/** Whether units can stand on a tile. Tiles outside the map are not walkable. */
+export function isWalkable(map: TileMap, x: number, y: number): boolean {
+  return x >= 0 && x < map.width && map.tiles[y * map.width + x] === 'grass';
+}
+
 function parseLegend(value: unknown): Map<string, Terrain> {
   if (!isRecord(value)) {
     throw new Error('Map legend must be an object');

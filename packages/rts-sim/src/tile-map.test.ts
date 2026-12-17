@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseTileMap, terrainAt } from './tile-map';
+import { isWalkable, parseTileMap, terrainAt } from './tile-map';
 
 const legend = { '.': 'grass', '~': 'water', T: 'trees', G: 'gold-mine' };
 
@@ -25,6 +25,24 @@ describe('parseTileMap', () => {
     ['a symbol outside the legend', { legend, rows: ['..', '.?'] }, 'tile (1, 1) uses "?"'],
   ])('rejects %s', (_name, data, message) => {
     expect(() => parseTileMap(data)).toThrow(message);
+  });
+});
+
+describe('isWalkable', () => {
+  const map = parseTileMap({ legend, rows: ['.~T', 'G..'] });
+
+  it('allows grass only', () => {
+    expect([0, 1, 2].map((x) => isWalkable(map, x, 0))).toEqual([true, false, false]);
+    expect([0, 1, 2].map((x) => isWalkable(map, x, 1))).toEqual([false, true, true]);
+  });
+
+  it.each([
+    [-1, 1],
+    [3, 0],
+    [0, -1],
+    [1, 2],
+  ])('does not allow (%i, %i), which is outside the map', (x, y) => {
+    expect(isWalkable(map, x, y)).toBe(false);
   });
 });
 

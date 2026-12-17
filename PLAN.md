@@ -32,7 +32,7 @@ Goal: get something small live fast, then grow Ironhold one playable slice at a 
 ### A unit that moves
 - [x] Tile map loaded from JSON (grass, water, trees, gold mine)
 - [x] Camera: edge-scroll and arrow keys; clamp to map bounds
-- [ ] Click and box selection
+- [x] Click and box selection
 - [ ] Right-click to move, using A* on the tile grid in `rts-sim`
 - [ ] Fixed-tick loop with render interpolation
 - [ ] Tests: pathfinding, and determinism (same commands → same `hashState`)

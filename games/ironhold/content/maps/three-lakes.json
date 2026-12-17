@@ -5,6 +5,12 @@
     "T": "trees",
     "G": "gold-mine"
   },
+  "units": [
+    { "type": "worker", "x": 9, "y": 6 },
+    { "type": "worker", "x": 11, "y": 6 },
+    { "type": "worker", "x": 10, "y": 8 },
+    { "type": "worker", "x": 12, "y": 8 }
+  ],
   "rows": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
     "T................TTTTTTTTT.....................................T",
